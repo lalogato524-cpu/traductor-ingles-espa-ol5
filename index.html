@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+
+<title>🌎 Traductor Español Inglés</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background:#e8f5e9;
+text-align:center;
+padding:20px;
+}
+
+.contenedor{
+background:white;
+max-width:600px;
+margin:auto;
+padding:25px;
+border-radius:20px;
+box-shadow:0 0 15px gray;
+}
+
+h1{
+color:#1b5e20;
+}
+
+select,input,button{
+
+width:80%;
+padding:12px;
+margin:10px;
+font-size:18px;
+border-radius:10px;
+
+}
+
+button{
+
+background:#2e7d32;
+color:white;
+cursor:pointer;
+
+}
+
+button:hover{
+
+background:#1b5e20;
+
+}
+
+
+#resultado{
+
+font-size:25px;
+font-weight:bold;
+margin:20px;
+
+}
+
+
+#lista{
+
+text-align:left;
+background:#f1f8e9;
+padding:15px;
+border-radius:10px;
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="contenedor">
+
+
+<h1>🌎 Traductor Español ↔ Inglés</h1>
+
+
+<select id="modo">
+
+<option value="es-en">
+🇪🇸 Español → 🇺🇸 Inglés
+</option>
+
+
+<option value="en-es">
+🇺🇸 Inglés → 🇪🇸 Español
+</option>
+
+
+</select>
+
+
+<h3>📚 Banco de palabras disponibles</h3>
+
+<div id="lista">
+
+</div>
+
+
+<input id="palabra" placeholder="Escribe una palabra">
+
+
+<button onclick="traducir()">
+
+🔍 Traducir
+
+</button>
+
+
+<div id="resultado">
+
+😊 Resultado aquí
+
+</div>
+<script>
+
+let palabras = {
+
+"hola":["hello","👋"],
+"adios":["goodbye","👋"],
+"casa":["house","🏠"],
+"perro":["dog","🐶"],
+"gato":["cat","🐱"],
+"libro":["book","📖"],
+"escuela":["school","🏫"],
+"maestro":["teacher","👨‍🏫"],
+"estudiante":["student","🎓"],
+"mesa":["table","🪑"],
+"silla":["chair","🪑"],
+"agua":["water","💧"],
+"comida":["food","🍽️"],
+"manzana":["apple","🍎"],
+"platano":["banana","🍌"],
+"carro":["car","🚗"],
+"bicicleta":["bicycle","🚲"],
+"avion":["airplane","✈️"],
+"barco":["boat","⛵"],
+"sol":["sun","☀️"],
+"luna":["moon","🌙"],
+"estrella":["star","⭐"],
+"flor":["flower","🌸"],
+"arbol":["tree","🌳"],
+"mar":["sea","🌊"],
+"rio":["river","🏞️"],
+"montaña":["mountain","⛰️"],
+"computadora":["computer","💻"],
+"telefono":["phone","📱"],
+"reloj":["clock","⌚"],
+"camisa":["shirt","👕"],
+"pantalon":["pants","👖"],
+"zapato":["shoe","👟"],
+"sombrero":["hat","👒"],
+"puerta":["door","🚪"],
+"ventana":["window","🪟"],
+"llave":["key","🔑"],
+"ciudad":["city","🏙️"],
+"pueblo":["town","🏘️"],
+"familia":["family","👨‍👩‍👧"],
+"amigo":["friend","🤝"],
+"amor":["love","❤️"],
+"feliz":["happy","😊"],
+"triste":["sad","😢"],
+"rapido":["fast","⚡"],
+"lento":["slow","🐢"],
+"grande":["big","🦣"],
+"pequeño":["small","🐭"],
+"dinero":["money","💵"],
+"tiempo":["time","⏰"]
+
+};
+
+
+// Mostrar banco de palabras
+
+let lista = document.getElementById("lista");
+
+for(let palabra in palabras){
+
+lista.innerHTML += 
+palabras[palabra][1] + " " + palabra + 
+" → " + palabras[palabra][0] + "<br>";
+
+}
+
+
+// Función traducir
+
+function traducir(){
+
+let texto = document.getElementById("palabra").value.toLowerCase();
+
+let modo = document.getElementById("modo").value;
+
+let resultado = "❌ Palabra no encontrada";
+
+
+for(let palabra in palabras){
+
+let ingles = palabras[palabra][0];
+let emoji = palabras[palabra][1];
+
+
+if(modo=="es-en" && texto==palabra){
+
+resultado = emoji + " " + ingles;
+
+}
+
+
+if(modo=="en-es" && texto==ingles){
+
+resultado = emoji + " " + palabra;
+
+}
+
+
+}
+
+
+document.getElementById("resultado").innerHTML = resultado;
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>
